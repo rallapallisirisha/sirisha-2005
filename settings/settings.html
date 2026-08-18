@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusGuard Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-page">
+    <header class="settings-header">
+      <div class="header-left">
+        <div class="logo-icon" aria-hidden="true">FG</div>
+        <div>
+          <h1 class="header-title">FocusGuard</h1>
+          <p class="header-subtitle">Settings</p>
+        </div>
+      </div>
+      <a href="../dashboard/dashboard.html" class="header-link">Dashboard</a>
+    </header>
+
+    <section class="settings-section">
+      <h2 class="section-title">Tracking</h2>
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Enable Tracking</span>
+          <span class="setting-desc">Pause or resume website time tracking.</span>
+        </div>
+        <button id="trackingToggle" class="toggle-btn" aria-label="Toggle tracking">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">Website Categories</h2>
+      <p class="section-desc">Add or modify website categories. Custom categories override defaults.</p>
+
+      <div class="add-form">
+        <input type="text" id="domainInput" class="text-input" placeholder="example.com" aria-label="Domain name">
+        <select id="categorySelect" class="select-input" aria-label="Category">
+          <option value="productive">Productive</option>
+          <option value="distracting">Distracting</option>
+          <option value="neutral">Neutral</option>
+        </select>
+        <button id="addCategoryBtn" class="btn btn-primary">Add</button>
+      </div>
+
+      <div class="category-table-container" id="categoryTableContainer">
+        <table class="category-table" id="categoryTable">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="categoryTableBody">
+          </tbody>
+        </table>
+        <p class="empty-state" id="emptyState">No custom categories configured.</p>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">Data Management</h2>
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Reset Today's Data</span>
+          <span class="setting-desc">Clear all browsing data recorded today.</span>
+        </div>
+        <button id="clearTodayBtn" class="btn btn-warning">Reset Today</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Clear All Data</span>
+          <span class="setting-desc">Permanently delete all stored browsing data and settings.</span>
+        </div>
+        <button id="clearAllBtn" class="btn btn-danger">Clear All</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+  </div>
+
+  <div class="modal-overlay" id="confirmModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

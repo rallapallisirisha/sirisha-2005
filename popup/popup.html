@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">FG</div>
+        <div>
+          <h1 class="app-name">FocusGuard</h1>
+          <p class="app-tagline">Productivity Tracker</p>
+        </div>
+      </div>
+      <button id="trackingToggle" class="toggle-btn" aria-label="Toggle tracking">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </button>
+    </header>
+
+    <section class="current-site" id="currentSiteSection">
+      <div class="site-info">
+        <span class="site-label">Current Website</span>
+        <span class="site-domain" id="currentDomain">—</span>
+      </div>
+      <span class="category-badge" id="currentCategory">—</span>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Time</span>
+        <span class="stat-value" id="totalTime">0m</span>
+      </div>
+      <div class="stat-card stat-productive">
+        <span class="stat-label">Productive</span>
+        <span class="stat-value" id="productiveTime">0m</span>
+      </div>
+      <div class="stat-card stat-distracting">
+        <span class="stat-label">Distracting</span>
+        <span class="stat-value" id="distractingTime">0m</span>
+      </div>
+      <div class="stat-card stat-neutral">
+        <span class="stat-label">Neutral</span>
+        <span class="stat-value" id="neutralTime">0m</span>
+      </div>
+    </section>
+
+    <section class="score-section">
+      <div class="score-bar-container">
+        <div class="score-bar" id="scoreBar"></div>
+      </div>
+      <div class="score-display">
+        <span class="score-label">Productivity Score</span>
+        <span class="score-value" id="scoreValue">—</span>
+      </div>
+    </section>
+
+    <nav class="popup-actions">
+      <button id="dashboardBtn" class="btn btn-primary">Open Dashboard</button>
+      <button id="settingsBtn" class="btn btn-secondary">Settings</button>
+    </nav>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

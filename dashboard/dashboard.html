@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusGuard Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dash-header">
+      <div class="header-left">
+        <div class="logo-icon" aria-hidden="true">FG</div>
+        <div>
+          <h1 class="header-title">FocusGuard</h1>
+          <p class="header-subtitle">Productivity Dashboard</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-display">
+          <button id="prevDay" class="date-nav" aria-label="Previous day">&larr;</button>
+          <span id="currentDate"></span>
+          <button id="nextDay" class="date-nav" aria-label="Next day">&rarr;</button>
+        </div>
+        <a href="../settings/settings.html" class="header-link">Settings</a>
+      </div>
+    </header>
+
+    <section class="summary-cards">
+      <div class="summary-card card-total">
+        <div class="card-icon" aria-hidden="true">&#9201;</div>
+        <div class="card-content">
+          <span class="card-label">Total Time</span>
+          <span class="card-value" id="totalTime">0m</span>
+        </div>
+      </div>
+      <div class="summary-card card-productive">
+        <div class="card-icon" aria-hidden="true">&#10003;</div>
+        <div class="card-content">
+          <span class="card-label">Productive</span>
+          <span class="card-value" id="productiveTime">0m</span>
+        </div>
+      </div>
+      <div class="summary-card card-distracting">
+        <div class="card-icon" aria-hidden="true">&#10007;</div>
+        <div class="card-content">
+          <span class="card-label">Distracting</span>
+          <span class="card-value" id="distractingTime">0m</span>
+        </div>
+      </div>
+      <div class="summary-card card-neutral">
+        <div class="card-icon" aria-hidden="true">&#8212;</div>
+        <div class="card-content">
+          <span class="card-label">Neutral</span>
+          <span class="card-value" id="neutralTime">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="score-overview">
+      <div class="score-card">
+        <h2 class="section-title">Productivity Score</h2>
+        <div class="score-circle-container">
+          <svg class="score-circle" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="score-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="score-ring" id="scoreRing" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-center">
+            <span class="score-number" id="scoreNumber">—</span>
+            <span class="score-unit">%</span>
+          </div>
+        </div>
+        <p class="score-status" id="scoreStatus">No data yet</p>
+      </div>
+      <div class="breakdown-card">
+        <h2 class="section-title">Time Breakdown</h2>
+        <div class="breakdown-bars">
+          <div class="breakdown-row">
+            <span class="breakdown-label">Productive</span>
+            <div class="breakdown-bar-wrap">
+              <div class="breakdown-bar bar-productive" id="productiveBar"></div>
+            </div>
+            <span class="breakdown-percent" id="productivePercent">0%</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Distracting</span>
+            <div class="breakdown-bar-wrap">
+              <div class="breakdown-bar bar-distracting" id="distractingBar"></div>
+            </div>
+            <span class="breakdown-percent" id="distractingPercent">0%</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Neutral</span>
+            <div class="breakdown-bar-wrap">
+              <div class="breakdown-bar bar-neutral" id="neutralBar"></div>
+            </div>
+            <span class="breakdown-percent" id="neutralPercent">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="websites-section">
+      <h2 class="section-title">Website Usage</h2>
+      <div class="table-container" id="websiteTableContainer">
+        <table class="usage-table" id="usageTable">
+          <thead>
+            <tr>
+              <th>Website</th>
+              <th>Category</th>
+              <th>Time</th>
+              <th>% of Total</th>
+            </tr>
+          </thead>
+          <tbody id="usageTableBody">
+          </tbody>
+        </table>
+        <p class="empty-state" id="emptyState">No browsing data recorded yet. Start browsing to see your usage.</p>
+      </div>
+    </section>
+
+    <section class="insights-section">
+      <h2 class="section-title">Productivity Insights</h2>
+      <div class="insights-list" id="insightsList">
+        <p class="empty-state">No insights available yet.</p>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
